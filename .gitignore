@@ -1,0 +1,25 @@
+# Only the presentation files belong in this site.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/style.css
+!/site.js
+!/assets/
+/assets/*
+!/assets/mark.svg
+!/assets/densities.svg
+!/assets/yufan-cai.jpg
+!/assets/galveston.webp
+!/assets/houston.webp
+!/assets/trinity.webp
+!/assets/cp-input.png
+!/assets/cp-result.png
+!/assets/ers-input.png
+!/assets/ers-result.png
+!/assets/dnipro-before.webp
+!/assets/dnipro-during.webp
+!/assets/noisenet.svg
+!/papers/
+/papers/*
+!/papers/D4-GIG.pdf
