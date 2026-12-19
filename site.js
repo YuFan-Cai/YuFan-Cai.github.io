@@ -10,7 +10,7 @@ const d4Preprint = 'papers/D4-GIG.pdf';
 const noiseRepo = 'https://github.com/YuFan-Cai/NoiseNet-CFLF';
 const snetRepo = 'https://github.com/YuFan-Cai/SNet-X';
 const papers = [
-  {key:'Cai2026D4GIG',venue:'Preprint',year:2026,preprint:true,
+  {key:'Cai2026D4GIG',venue:'D4-GIG',year:2026,preprint:true,
    title:'Gamma-Split Learning of the General 𝒢 Model for SAR Intensity Fields',
    authors:['YuFan Cai','JingYuan Wang','YuCheng Huang','Nur Mohammad Farda','Josaphat Tetuko Sri Sumantyo','Projo Danoedoro'],
    url:d4Preprint,code:d4Repository},
@@ -22,12 +22,12 @@ const papers = [
    title:'Speckle correction filter based on spatial polarimetric coherence for full polarimetric synthetic aperture radar image',
    authors:['Muhammad Hamka Ibrahim','Subuh Pramono','Jing-Yuan Wang','Yu-Fan Cai','Feri Adriyanto','Josaphat Tetuko Sri Sumantyo'],
    journal:'IEICE Communications Express',volume:'13',number:'10',pages:'413--416',doi:'10.23919/comex.2024XBL0125'},
-  {key:'Cai2023PolSAR', venue:'IGARSS', year:2023,
+  {key:'Cai2023PolSAR',venue:'IGARSS',publisher:'IEEE',year:2023,
    title:'PolSAR Despeckling Neural Network Based on Local Texture Filters',
    authors:['YuFan Cai','Josaphat Tetuko Sri Sumantyo'],
    book:'IGARSS 2023 – 2023 IEEE International Geoscience and Remote Sensing Symposium',
    pages:'8018--8021',doi:'10.1109/IGARSS52108.2023.10282109',code:snetRepo},
-  {key:'Ibrahim2023ISAR',venue:'APSAR',year:2023,
+  {key:'Ibrahim2023ISAR',venue:'APSAR',publisher:'IEEE',year:2023,
    title:'Scattering Analysis of Polarimetric Inverse SAR Image using Scale Model under Vegetation Canopy',
    authors:['Muhammad Hamka Ibrahim','Hisato Kashihara','Muhammad Arif Munandar','Jing-Yuan Wang','Yuta Izumi','Josaphat Tetuko Sri Sumantyo','Subuh Pramono','YuFan Cai'],
    book:'2023 8th Asia-Pacific Conference on Synthetic Aperture Radar (APSAR)',
@@ -37,16 +37,16 @@ const papers = [
    authors:['KeDi Chen','Josaphat Tetuko Sri Sumantyo','YuFan Cai'],
    book:'Proceedings of the 2023 Spring Conference of the Japan Society of Photogrammetry and Remote Sensing',
    pages:'85--88',url:'https://www.jsprs.jp/conf/2023/spring/JSPRS_23Spring_Program_20230511.pdf#page=2'},
-  {key:'Cai2021Phase',venue:'IEICE',year:2021,
+  {key:'Cai2021Phase',venue:'IEICE SANE',year:2021,
    title:'Mitigation of Atmospheric Phase Screen effect in InSAR based on Complex Deep Learning Model',
    authors:['YuFan Cai','Josaphat Tetuko Sri Sumantyo','KeDi Chen'],
    report:'SANE2021-68',pages:'29--34',url:'https://ken.ieice.org/ken/paper/20211216oC6g/eng/'},
-  {key:'Cai2021SDNet',venue:'APSAR',year:2021,
+  {key:'Cai2021SDNet',venue:'APSAR',publisher:'IEEE',year:2021,
    title:'Despeckling of Synthetic Aperture Radar Image using Deep-Learning Model',
    authors:['YuFan Cai','Josaphat Tetuko Sri Sumantyo'],
    book:'2021 7th Asia-Pacific Conference on Synthetic Aperture Radar (APSAR)',
    pages:'1--6',doi:'10.1109/APSAR52370.2021.9688432'},
-  {key:'Cai2021Lane',venue:'SCN',year:2021,
+  {key:'Cai2021Lane',venue:'SCN',publisher:'Hindawi',year:2021,
    title:'Lane Detection Based on Adaptive Network of Receptive Field',
    authors:['YuFan Cai','YanYan Zhang','ChengSheng Pan'],
    journal:'Security and Communication Networks',volume:'2021',articleId:'6618459',
@@ -209,9 +209,17 @@ function topic(index){
   view.ondragstart=()=>false;
 }
 all('[data-topic]').forEach(btn=>btn.onclick=()=>topic(+btn.dataset.topic));
+const venueLabel=item=>item.publisher?item.publisher+' · '+item.venue:item.venue;
+const paperType=item=>item.preprint?'misc':item.journal?'article':item.report?'techreport':'inproceedings';
+const typeLabels={
+  misc:['Preprint','预印本'],
+  article:['Journal','期刊论文'],
+  techreport:['Technical Report','技术报告'],
+  inproceedings:['Conference','会议论文']
+};
 function bibtex(item){
   const fields={author:item.authors.join(' and '),title:'{'+item.title.replace('𝒢','$\\mathcal{G}$')+'}'};
-  const type=item.preprint?'misc':item.journal?'article':item.report?'techreport':'inproceedings';
+  const type=paperType(item);
   if(item.preprint)fields.note='Author preprint';
   else if(item.journal){
     fields.journal=item.journal;
@@ -222,6 +230,7 @@ function bibtex(item){
   }
   else if(item.report)Object.assign(fields,{institution:'IEICE',number:item.report,type:'Technical Report'});
   else fields.booktitle=item.book;
+  if(item.publisher)fields.publisher=item.publisher;
   fields.year=item.year;
   if(item.pages)fields.pages=item.pages;
   if(item.doi)fields.doi=item.doi;
@@ -230,7 +239,7 @@ function bibtex(item){
     Object.entries(fields).map(([k,v])=>'  '+k+' = {'+v+'}').join(',\n')+'\n}';
 }
 function cite(item){
-  modal(item.venue+' '+item.year,t('Cite this work','引用这项工作'),
+  modal(venueLabel(item)+' '+item.year,t('Cite this work','引用这项工作'),
    '<pre tabindex="0"></pre><div class="actions"><button class="btn primary" id="copy">'+t('Copy BibTeX','复制 BibTeX')+'</button><a class="btn" download="'+item.key+'.bib" id="save">'+t('Save .bib','保存 .bib')+'</a><span id="copy-status" role="status"></span></div>');
   const pre=one('pre'),data=bibtex(item);
   pre.textContent=data;
@@ -260,7 +269,8 @@ function showPapers(){
     else if(item.articleId)detail='<cite lang="en">'+item.journal+'</cite>, '+t('Article ','文章编号 ')+item.articleId;
     else if(item.journal)detail='<cite lang="en">'+item.journal+'</cite> '+item.volume+'('+item.number+'), '+item.pages.replace('--','–');
     const journal=detail?'<p class="authors">'+detail+'</p>':'';
-    return '<article class="paper"><div class="venue">'+(item.preprint?t('Preprint','预印本'):item.venue)+'<span>'+item.year+'</span></div>'+
+    const type=t(...typeLabels[paperType(item)]);
+    return '<article class="paper"><div class="venue"><strong>'+venueLabel(item)+'</strong><time>'+item.year+'</time><span>'+type+'</span></div>'+
       '<div><h3 lang="en">'+title+'</h3><p class="authors">'+names+'</p>'+journal+'</div>'+
       '<div class="pub-links">'+paperLink+codeLink+
       '<button data-cite="'+i+'" aria-haspopup="dialog" aria-label="'+t('Cite ','引用 ')+item.title+'">'+icon('quote')+t('Cite','引用')+'</button></div></article>';
