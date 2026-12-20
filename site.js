@@ -1,5 +1,5 @@
 'use strict';
-// No tracking, external data requests or web fonts. Relative paths work on disk and on Pages.
+// Page content and links work offline. Optional analytics load separately.
 const one = s => document.querySelector(s);
 const all = s => Array.from(document.querySelectorAll(s));
 const icon = id => '<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
