@@ -59,6 +59,47 @@ const scenes=[
 ];
 const panel=one('#panel');
 const nav=one('#nav');
+// Leave a human-readable fallback without JavaScript. Assemble the address
+// only on request to reduce simple scraping of static mailto links.
+function setupContact(){
+  if(!one('#mail-fallback'))return;
+  const [user,domain,suffix]=all('#mail-fallback bdi').map(part=>part.textContent);
+  const address=()=>user+'@'+domain+'.'+suffix;
+  const show=one('#show-email'),link=one('#address'),copy=one('#copy-email');
+  const status=one('#mail-status');
+  one('#mail-fallback').remove();
+  show.hidden=false;
+  one('#compose').onclick=e=>{
+    e.preventDefault();
+    location.href='mailto:'+address();
+  };
+  show.onclick=()=>{
+    link.textContent=address();
+    link.href='mailto:'+link.textContent;
+    show.hidden=true;
+    link.hidden=copy.hidden=false;
+    link.focus({preventScroll:true});
+  };
+  copy.onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(link.textContent);
+      status.textContent=t('Copied','已复制');
+    }catch{
+      const range=document.createRange();
+      range.selectNodeContents(link);
+      const selection=window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent=t('Address selected. Copy it manually.','已选中邮箱，请手动复制。');
+    }
+  };
+}
+setupContact();
+function showPrivacy(){
+  if(location.hash==='#privacy' && one('#privacy'))one('#privacy').open=true;
+}
+window.addEventListener('hashchange',showPrivacy);
+showPrivacy();
 function toggleMenu(state){
   nav.classList.toggle('open',state);
   one('#menu').setAttribute('aria-expanded',String(state));
@@ -279,6 +320,7 @@ function showPapers(){
 }
 function render(){
   document.documentElement.lang=cn?'zh-CN':'en';
+  if(one('#mail-status'))one('#mail-status').textContent='';
   document.title=t('YuFan Cai · AI, Imaging and Radar','YuFan Cai · 人工智能、成像与雷达');
   all('[data-cn]').forEach(el=>{
     if(!('en' in el.dataset))el.dataset.en=el.textContent;

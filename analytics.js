@@ -2,34 +2,56 @@
 // This is only a write endpoint. Reports and account credentials stay off the site.
 (() => {
   const endpoint = 'https://yufan-cai.goatcounter.com/count';
+  const settings = document.getElementById('analytics-settings');
+  const control = document.getElementById('allow-analytics');
+  const blocked = navigator.doNotTrack === '1' || !!navigator.globalPrivacyControl;
+  let excluded = true, storageFailed = false;
+
+  function refreshPreference() {
+    if (!storageFailed) {
+      try { excluded = localStorage.getItem('skipgc') === 't'; }
+      catch { storageFailed = true; }
+    }
+    if (!control) return;
+    control.disabled = blocked || storageFailed;
+    control.checked = !control.disabled && !excluded;
+    document.getElementById('analytics-blocked').hidden = !blocked;
+    document.getElementById('analytics-storage').hidden = blocked || !storageFailed;
+    settings.hidden = false;
+  }
+  function setAllowed(allow) {
+    if (blocked || storageFailed) return;
+    try {
+      if (allow) localStorage.removeItem('skipgc');
+      else localStorage.setItem('skipgc', 't');
+    } catch { storageFailed = true; }
+    refreshPreference();
+  }
+  refreshPreference();
+  if (control) control.addEventListener('change', () => setAllowed(control.checked));
+  window.addEventListener('storage', e => {
+    if (e.key === 'skipgc' || e.key === null) refreshPreference();
+  });
+  window.addEventListener('pageshow', refreshPreference);
   if (!endpoint || location.origin !== 'https://yufan-cai.github.io' ||
-      window.self !== window.top || navigator.doNotTrack === '1' ||
-      navigator.globalPrivacyControl || navigator.webdriver) return;
+      window.self !== window.top || blocked || navigator.webdriver) return;
 
   // Respect the "disable for this browser" link in GoatCounter settings.
-  function isExcluded() {
-    try { return localStorage.getItem('skipgc') === 't'; } catch { return false; }
-  }
   function toggleExclusion() {
     if (location.hash !== '#toggle-goatcounter') return;
     history.replaceState(null, '', location.pathname + location.search);
-    const enable = isExcluded();
+    if (storageFailed) return;
+    const enable = excluded;
     const prompt = enable ? t('Count visits and clicks from this browser again?', '恢复统计此浏览器的访问和点击？')
                           : t('Exclude visits and clicks from this browser?', '排除此浏览器的访问和点击？');
-    if (!window.confirm(prompt)) return;
-    try {
-      if (enable) localStorage.removeItem('skipgc');
-      else localStorage.setItem('skipgc', 't');
-    } catch {
-      window.alert(t('The browser could not save this preference.', '浏览器无法保存该设置。'));
-    }
+    if (window.confirm(prompt)) setAllowed(enable);
   }
   window.addEventListener('hashchange', toggleExclusion);
   toggleExclusion();
 
   // Do not forward the visitor's page URL, query string or referring page.
   function count(path, title, event = false) {
-    if (isExcluded() || document.prerendering) return;
+    if (excluded || storageFailed || document.prerendering) return;
     const params = new URLSearchParams({p:path, t:title, rnd:String(Math.random())});
     if (event) {
       params.set('e', '1');

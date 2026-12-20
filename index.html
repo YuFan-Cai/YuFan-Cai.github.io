@@ -6,9 +6,9 @@
 <meta name="description" content="YuFan Cai studies SAR random fields, despeckling, change detection and noise radar waveform design. Explore his research, publications and software.">
 <title>YuFan Cai · AI, Imaging and Radar</title>
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css">
-<script defer src="site.js"></script>
-<script defer src="analytics.js"></script>
+<link rel="stylesheet" href="style.css?v=20261220.2">
+<script defer src="site.js?v=20261220.2"></script>
+<script defer src="analytics.js?v=20261220.2"></script>
 </head>
 <body>
 <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -54,7 +54,7 @@
         </div></div>
         <p class="summary" data-cn="YuFan Cai 主要从事人工智能、图像处理与雷达信号处理的交叉研究。研究涵盖常规光学成像、光学遥感与合成孔径雷达（SAR），尤其关注统计建模、深度学习和雷达波形设计。相关应用包括环境监测、灾害评估与自动驾驶。">YuFan Cai conducts interdisciplinary research in artificial intelligence, image processing, and radar signal processing. His work spans optical imaging, optical remote sensing, and synthetic aperture radar (SAR), with a focus on statistical modeling, deep learning, and radar waveform design. Applications include environmental monitoring, disaster assessment, and autonomous driving.</p>
         <div class="actions">
-          <a class="btn primary" href="mailto:caiyufan21@yeah.net"><svg><use href="#mail"/></svg><span data-cn="邮件联系">Email me</span></a>
+          <a class="btn primary" id="compose" href="#contact"><svg><use href="#mail"/></svg><span data-cn="邮件联系">Email me</span></a>
           <a class="btn" href="https://github.com/YuFan-Cai"><svg><use href="#github"/></svg>GitHub</a>
           <a class="textlink education-link" href="#education"><span data-cn="教育背景">Education</span><svg><use href="#right"/></svg></a>
         </div>
@@ -150,8 +150,34 @@
 <footer id="contact">
   <div class="wrap">
     <div class="foot-cols">
-      <div><h2 data-cn="联系我">Contact</h2><a href="mailto:caiyufan21@yeah.net" class="email">caiyufan21@yeah.net <svg><use href="#out"/></svg></a><br>
+      <div class="contact-info">
+        <h2 data-cn="联系我">Contact</h2>
+        <div class="mail-row">
+          <span id="mail-fallback"><bdi>caiyufan21</bdi> [at] <bdi>yeah</bdi> [dot] <bdi>net</bdi></span>
+          <button id="show-email" class="email" hidden><svg aria-hidden="true"><use href="#mail"/></svg><span data-cn="显示邮箱">Show email address</span></button>
+          <a id="address" class="email" hidden></a>
+          <button id="copy-email" class="copy-email" hidden><span data-cn="复制邮箱">Copy email</span></button>
+          <span id="mail-status" role="status"></span>
+        </div>
         <a class="orcid" rel="me" href="https://orcid.org/0000-0001-8207-6030">ORCID iD <bdi>0000-0001-8207-6030</bdi><svg aria-hidden="true"><use href="#out"/></svg></a>
+        <section id="academic-use" class="academic-use" aria-labelledby="use-heading">
+          <h3 id="use-heading" data-cn="学术使用声明">Academic use</h3>
+          <p data-cn="本站提供研究材料，供学术研究与实验复现使用。使用时请引用相应论文，并遵守软件、数据集和第三方材料各自的许可条款。">These materials support academic research and reproducibility. Please cite the relevant papers and follow the licenses for each software package, dataset and third-party resource.</p>
+        </section>
+        <details id="privacy">
+          <summary><span data-cn="隐私说明与统计设置">Privacy &amp; analytics</span><svg aria-hidden="true"><use href="#chev"/></svg></summary>
+          <p><a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> <span data-cn="统计页面访问量，以及论文、代码和引用按钮的点击次数。统计请求不附带本页网址中的查询参数或来源页网址。">counts page views and clicks on paper, code and citation links. Analytics requests omit the page’s query string and the referring URL.</span></p>
+          <p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a> <span data-cn="出于安全目的记录访客的 IP 地址。下方设置仅控制 GoatCounter 统计。">logs visitor IP addresses for security. The setting below applies only to GoatCounter.</span></p>
+          <p data-cn="语言和统计偏好保存在当前浏览器中。启用「请勿跟踪」或「全球隐私控制」后，本站会停止发送统计请求。">This browser stores your language and analytics preferences. This site skips analytics when Do Not Track or Global Privacy Control is on.</p>
+          <div id="analytics-settings" hidden>
+            <label><input type="checkbox" id="allow-analytics"><span data-cn="允许在此浏览器中统计访问与点击">Allow analytics in this browser</span></label>
+            <div role="status">
+              <span id="analytics-blocked" hidden data-cn="浏览器的隐私设置已关闭统计。">Your browser’s privacy settings have disabled analytics.</span>
+              <span id="analytics-storage" hidden data-cn="无法保存偏好，本页已暂停统计。">Your preference could not be saved. Analytics are off on this page.</span>
+            </div>
+          </div>
+          <noscript>Analytics are off because JavaScript is disabled.</noscript>
+        </details>
       </div>
       <section class="background" id="education" aria-labelledby="edu-heading">
         <h2 id="edu-heading" data-cn="教育背景">Education</h2>

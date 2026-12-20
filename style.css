@@ -6,6 +6,7 @@
  --size:1160px;--gutter:clamp(32px,7.4vw,138px);--top:78px;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body,h1,h2,h3,p,figure,pre{margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--top);color-scheme:light}
 body{color:var(--ink);font:16px/1.55 var(--sans);background:var(--bg);-webkit-font-smoothing:antialiased}
@@ -130,7 +131,26 @@ footer{background:#0c343b;color:#fff}
 .degrees small{font-size:14px;white-space:nowrap;color:#bce0d9}
 @media(max-width:950px){.intro .actions{gap:9px}.intro .btn{padding-inline:14px}.intro .education-link{margin:0;font-size:14px}}
 @media(max-width:420px){.hero .intro .actions{gap:9px}.hero .intro .btn{padding-inline:11px;gap:7px}.hero .intro .education-link{font-size:13px;gap:4px}}
-.email{display:inline-flex;gap:12px;font-size:19px;color:#c2e2df;margin-top:14px}
+.contact-info{min-width:0}
+.mail-row{display:flex;align-items:center;gap:5px 13px;flex-wrap:wrap;margin-top:14px;color:#c2e2df}
+.email{display:inline-flex;gap:9px;font-size:17px;color:#c2e2df;overflow-wrap:anywhere;min-height:32px}
+.copy-email{font-size:14px;min-height:32px;text-decoration:underline;text-underline-offset:4px}
+.copy-email:hover,#privacy a:hover,#privacy summary:hover{color:white}
+#mail-status{font-size:14px}
+#mail-status:empty{display:none}
+.academic-use{border-top:1px solid #ffffff30;padding-top:20px;margin-top:23px}
+.academic-use h3{font-size:17px;letter-spacing:0}
+.academic-use p,#privacy{font-size:15px;line-height:1.65;color:#d2e4e4}
+.academic-use p,#privacy p{margin-top:7px;text-wrap:pretty}
+#privacy{margin-top:7px}
+#privacy summary{cursor:pointer;display:flex;align-items:center;gap:8px;min-height:42px;color:#c2e2df;font-weight:600;list-style:none;width:fit-content}
+#privacy summary::-webkit-details-marker{display:none}
+#privacy summary svg{width:14px;transform:rotate(90deg)}
+#privacy[open] summary svg{transform:rotate(-90deg)}
+#privacy a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+#analytics-settings label{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;margin-top:6px;color:white}
+#allow-analytics{margin:0;width:18px;height:18px;flex:none;accent-color:#a8ebe0}
+#analytics-settings [role=status]{font-size:14px}
 .email:hover,.byline a:hover{color:white}
 .email svg,.back svg{width:16px;height:16px}
 .background{color:#d2e4e4}
