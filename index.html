@@ -6,8 +6,8 @@
 <meta name="description" content="YuFan Cai studies SAR random fields, despeckling, change detection and noise radar waveform design. Explore his research, publications and software.">
 <title>YuFan Cai · AI, Imaging and Radar</title>
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css?v=20261220.2">
-<script defer src="site.js?v=20261220.2"></script>
+<link rel="stylesheet" href="style.css?v=20261224.1">
+<script defer src="site.js?v=20261224.1"></script>
 <script defer src="analytics.js?v=20261220.2"></script>
 </head>
 <body>
@@ -99,11 +99,17 @@
           <a class="textlink" href="https://github.com/YuFan-Cai/SNet-X"><svg><use href="#github"/></svg>SNet-X</a>
         </div>
       </div>
-      <button class="topic" data-topic="2" aria-haspopup="dialog">
-        <span class="illustration split labeled"><img src="assets/dnipro-before.webp" width="1408" height="630" alt=""><img src="assets/dnipro-during.webp" width="1408" height="630" alt=""><i></i><span data-cn="灾前 · 5 月 28 日">Before · 28 May</span><span data-cn="洪灾期间 · 6 月 9 日">Flood · 9 Jun</span></span>
-        <span class="topic-title"><span data-cn="SAR 变化检测">SAR Change Detection</span><svg><use href="#right"/></svg></span>
-        <span class="description" data-cn="SAR 可穿透云层，昼夜观测地表。融合强度变化特征、像素级分布特征与去斑影像，有望提高变化检测精度，增强模型的跨区域泛化能力。">SAR can image the ground day or night, even through clouds. Combining intensity changes, pixelwise distribution features, and despeckled imagery may improve detection accuracy and help models generalize to new regions.</span>
-      </button>
+      <div class="topic-group">
+        <button class="topic" data-topic="2" aria-haspopup="dialog">
+          <span class="illustration split labeled"><img src="assets/dnipro-before.webp" width="1408" height="630" alt=""><img src="assets/dnipro-during.webp" width="1408" height="630" alt=""><i></i><span data-cn="灾前 · 5 月 28 日">Before · 28 May</span><span data-cn="洪灾期间 · 6 月 9 日">Flood · 9 Jun</span></span>
+          <span class="topic-title"><span data-cn="SAR 变化检测">SAR Change Detection</span><svg><use href="#right"/></svg></span>
+          <span class="description" data-cn="PCNet 比较洪水发生前后每个像素的 SAR 回波强度及其分布，识别新增淹没区域。">PCNet maps newly flooded areas by comparing SAR intensities and their distributions at each pixel before and during a flood.</span>
+        </button>
+        <div class="resource-links">
+          <a class="textlink" href="papers/PCNet.pdf"><span data-cn="PCNet 预印本">PCNet preprint</span><svg><use href="#out"/></svg></a>
+          <a class="textlink" href="https://github.com/YuFan-Cai/PCNet"><svg><use href="#github"/></svg>PCNet</a>
+        </div>
+      </div>
       <div class="topic-group">
         <button class="topic" data-topic="3" aria-haspopup="dialog">
           <span class="illustration"><img src="assets/noisenet.svg" width="942" height="420" alt=""></span>
@@ -118,6 +124,7 @@
     <div class="rule"><h2 id="pub-heading" data-cn="代表性学术成果">Selected publications</h2></div>
     <div id="papers"></div>
     <noscript>
+      <p><a href="papers/PCNet.pdf">PCNet: Learning from Pixelwise Distribution Changes for SAR Flood Mapping</a> — Author preprint, 2026 · <a href="https://github.com/YuFan-Cai/PCNet">GitHub</a></p>
       <p><a href="papers/D4-GIG.pdf">Gamma-Split Learning of the General 𝒢 Model for SAR Intensity Fields</a> — Author preprint, 2026 · <a href="https://github.com/YuFan-Cai/D4-GIG">GitHub</a></p>
       <p>NoiseNet-CFLF: Waveform Generation for Improved Range Focusing in Pulsed Noise Radar — IEEE · Access, 2026 · Journal (accepted) · <a href="https://github.com/YuFan-Cai/NoiseNet-CFLF">GitHub</a></p>
       <p><a href="https://doi.org/10.23919/comex.2024XBL0125">Speckle correction filter based on spatial polarimetric coherence for full polarimetric synthetic aperture radar image</a> — IEICE · ComEX, 2024 · Journal</p>
@@ -132,6 +139,10 @@
   <section id="software" class="wrap block" aria-labelledby="soft-heading">
     <div class="rule"><h2 id="soft-heading" data-cn="研究软件">Research software</h2></div>
     <div class="software">
+      <article id="pcnet"><div class="project-title"><svg><use href="#code"/></svg><h3>PCNet</h3></div>
+        <p data-cn="双时相 SAR 洪水制图推理代码，含 UrbanSARFloods 和 Kuro Siwo 各两份模型权重及离线示例。">Inference code for flood mapping from two SAR acquisitions, with an offline example and two sets of weights each for UrbanSARFloods and Kuro Siwo.</p>
+        <div class="project-actions"><a class="textlink" href="https://github.com/YuFan-Cai/PCNet"><svg><use href="#github"/></svg><span data-cn="查看 GitHub 仓库">View on GitHub</span><svg><use href="#out"/></svg></a><a class="textlink" href="papers/PCNet.pdf"><span data-cn="预印本">Preprint</span><svg><use href="#out"/></svg></a></div>
+      </article>
       <article id="d4-gig"><div class="project-title"><svg><use href="#code"/></svg><h3>D4-GIG</h3></div>
         <p data-cn="利用互补 Gamma 分裂，从单幅 SAR 影像估计逐像素后向散射分布。实现包括主干网络、可学习聚合头与 GPU 数值计算。">A PyTorch implementation of Gamma-split learning for pixelwise backscatter distributions. It includes a learned aggregation head and GPU routines for the modified Bessel functions.</p>
         <div class="project-actions"><a class="textlink" href="https://github.com/YuFan-Cai/D4-GIG"><svg><use href="#github"/></svg><span data-cn="查看 GitHub 仓库">View on GitHub</span><svg><use href="#out"/></svg></a><a class="textlink" href="papers/D4-GIG.pdf"><span data-cn="预印本">Preprint</span><svg><use href="#out"/></svg></a></div>
@@ -162,7 +173,7 @@
         <a class="orcid" rel="me" href="https://orcid.org/0000-0001-8207-6030">ORCID iD <bdi>0000-0001-8207-6030</bdi><svg aria-hidden="true"><use href="#out"/></svg></a>
         <section id="academic-use" class="academic-use" aria-labelledby="use-heading">
           <h3 id="use-heading" data-cn="学术使用声明">Academic use</h3>
-          <p data-cn="请引用相应论文，并遵守各仓库、数据集和第三方材料的使用条款。D4-GIG 仅允许公开查阅和非商业复现、核验该论文。">Please cite the relevant papers and follow the terms of each repository, dataset and third-party resource. D4-GIG permits public reading and noncommercial reproduction and verification of its paper only.</p>
+          <p data-cn="请引用相应论文，并遵守各仓库、数据集和第三方材料的使用条款。PCNet 和 D4-GIG 仅允许公开查阅及非商业复现和核验各自论文。公开报告 PCNet 结果须引用其预印本。">Please cite the relevant papers and follow the terms of each repository, dataset and third-party resource. PCNet and D4-GIG allow public reading and noncommercial reproduction and verification of their respective papers only. Public reports of PCNet results must cite its preprint.</p>
         </section>
         <details id="privacy">
           <summary><span data-cn="隐私说明与统计设置">Privacy &amp; analytics</span><svg aria-hidden="true"><use href="#chev"/></svg></summary>

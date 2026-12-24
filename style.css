@@ -104,7 +104,7 @@ h3{font-size:20px;letter-spacing:-.023em;font-weight:610;line-height:1.42}
 .pub-links>*:hover,.textlink:hover{text-decoration:underline;text-underline-offset:4px}
 .pub-links svg,.textlink svg{width:15px;height:15px}
 #software{padding-bottom:78px}
-.software{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.software{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .software article{padding:24px;background:#f2f7f5;border-radius:7px;display:flex;flex-direction:column}
 .software .textlink{font-size:14px}
 .software h3{font-size:23px}

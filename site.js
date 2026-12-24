@@ -5,11 +5,17 @@ const all = s => Array.from(document.querySelectorAll(s));
 const icon = id => '<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
 let cn = false, sceneIndex = 0;
 const t = (en,zh) => cn ? zh : en;
+const pcnetRepository = 'https://github.com/YuFan-Cai/PCNet';
+const pcnetPreprint = 'papers/PCNet.pdf';
 const d4Repository = 'https://github.com/YuFan-Cai/D4-GIG';
 const d4Preprint = 'papers/D4-GIG.pdf';
 const noiseRepo = 'https://github.com/YuFan-Cai/NoiseNet-CFLF';
 const snetRepo = 'https://github.com/YuFan-Cai/SNet-X';
 const papers = [
+  {key:'Cai2026PCNet',venue:'PCNet',year:2026,preprint:true,
+   title:'PCNet: Learning from Pixelwise Distribution Changes for SAR Flood Mapping',
+   authors:['YuFan Cai','JingYuan Wang','YuCheng Huang','Nur Mohammad Farda','Josaphat Tetuko Sri Sumantyo','Projo Danoedoro'],
+   url:pcnetPreprint,code:pcnetRepository},
   {key:'Cai2026D4GIG',venue:'D4-GIG',year:2026,preprint:true,
    title:'Gamma-Split Learning of the General 𝒢 Model for SAR Intensity Fields',
    authors:['YuFan Cai','JingYuan Wang','YuCheng Huang','Nur Mohammad Farda','Josaphat Tetuko Sri Sumantyo','Projo Danoedoro'],
@@ -210,12 +216,13 @@ function topic(index){
       p('Muhammad Hamka Ibrahim and colleagues, including YuFan Cai, developed a filter for fully polarimetric SAR images. It selectively corrects pixels with low polarimetric coherence relative to their neighbors, reducing outliers in regions of low scattering entropy.',
         'YuFan Cai 与 Muhammad Hamka Ibrahim 等人合作研究了全极化 SAR 影像去斑。该方法选择性地校正与邻域极化相干性较低的像素，减少了低散射熵区域的异常点。')+'</section>');
   }else{
-    modal(t('Research in progress','研究进行中'),t('SAR Change Detection','SAR 变化检测'),compare+
-      p('Changes in SAR intensity reflect differences in radar returns between acquisitions. Combining these changes with shifts in backscatter distributions and structural changes observed after despeckling can help distinguish genuine surface changes from fluctuations inherent in SAR observations.',
-        'SAR 强度变化反映了不同时相的雷达回波差异。将其与后向散射分布的变化及去斑后的空间结构变化相结合，有助于区分真实的地表变化与 SAR 观测本身所固有的波动。')+
-      p('One application is flood segmentation. This ongoing study uses changes in observed intensity and its predicted distribution to identify newly flooded areas.',
-        '洪水分割是其中一项应用。这项在研工作结合观测强度及其预测分布的变化，识别新增淹没区域。')+
-      '<p class="note">'+t('Both Sentinel-1A observations use the same display range (−25 to −1 dB).','两期 Sentinel-1A 观测影像采用相同的显示范围（−25 至 −1 dB）。')+
+    modal('PCNet',t('SAR Change Detection','SAR 变化检测'),compare+
+      '<div class="resource-links">'+link(pcnetPreprint,'Preprint with supplement','预印本及补充材料')+
+        link(pcnetRepository,'PCNet on GitHub','PCNet 代码库')+'</div>'+
+      p('PCNet maps newly flooded areas by comparing radar intensities and their distributions at each pixel. When a prediction is uncertain, it uses nearby observations and historical water occurrence to refine the flood boundary.',
+        'PCNet 逐像素比较两期雷达回波强度及其分布，识别新增淹没区域。对于置信度较低的像素，模型结合邻域观测和历史地表水出现频率修正洪水边界。')+
+      '<p class="note">'+t('The slider shows two Sentinel-1A observations of the Dnipro River on the same scale (−25 to −1 dB). For PCNet predictions before and after correction, see Fig. 2 and Fig. S1, respectively.',
+        '滑块展示第聂伯河两期 Sentinel-1A 观测影像，显示范围均为 −25 至 −1 dB。预印本图 2 展示纠错前的预测，补充材料图 S1 展示完整模型的区域制图结果。')+
       ' <span lang="en">Adapted from <a href="https://github.com/aliecen/UrbanSARFloods_Dataset">UrbanSARFloods</a> by Zhao, Xiong &amp; Zhu (2024), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Contains modified Copernicus Sentinel data 2023.</span></p>');
   }
   const setPair=key=>{
